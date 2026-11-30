@@ -1,8 +1,7 @@
 summary:
   method: Watershed regions
   parameters:
-    low_marker: 50
-    high_marker: 75
+    threshold: 75
     dilation_disk: 1
     erosion_disk: 18
     min_area: 25

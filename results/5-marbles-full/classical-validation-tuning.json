@@ -1,0 +1,197 @@
+{
+  "dataset_id": "5-marbles-full",
+  "evaluation_split": "val",
+  "training_images": 54,
+  "validation_images": 19,
+  "methods": [
+    {
+      "method": "edges",
+      "parameters": {
+        "sigma": 0.9,
+        "dilation_disk": 0,
+        "erosion_disk": 1,
+        "min_area": 10
+      },
+      "training_search_sample_images": 12,
+      "candidate_configurations": 975,
+      "metrics": {
+        "train": {
+          "images": 54,
+          "mae": 14.537037037037036,
+          "bias": -14.5,
+          "exact_accuracy": 0.037037037037037035,
+          "within_1": 0.2222222222222222,
+          "within_10": 0.7222222222222222,
+          "mean_true_count": 66.42592592592592,
+          "mean_detected_count": 51.925925925925924
+        },
+        "val": {
+          "images": 19,
+          "mae": 11.210526315789474,
+          "bias": -11.210526315789474,
+          "exact_accuracy": 0.3157894736842105,
+          "within_1": 0.47368421052631576,
+          "within_10": 0.7894736842105263,
+          "mean_true_count": 60.0,
+          "mean_detected_count": 48.78947368421053
+        }
+      }
+    },
+    {
+      "method": "hough",
+      "parameters": {
+        "sigma": 1.0,
+        "low_threshold": 15,
+        "high_threshold": 35,
+        "dilation_disk": 0,
+        "erosion_disk": 0,
+        "radius_range": [
+          7,
+          15
+        ],
+        "distance_ratio": 0.02,
+        "peak_threshold_ratio": 0.5
+      },
+      "training_search_sample_images": 6,
+      "candidate_configurations": 79,
+      "metrics": {
+        "train": {
+          "images": 54,
+          "mae": 12.796296296296296,
+          "bias": -9.055555555555555,
+          "exact_accuracy": 0.05555555555555555,
+          "within_1": 0.2962962962962963,
+          "within_10": 0.7592592592592593,
+          "mean_true_count": 66.42592592592592,
+          "mean_detected_count": 57.370370370370374
+        },
+        "val": {
+          "images": 19,
+          "mae": 9.263157894736842,
+          "bias": -5.684210526315789,
+          "exact_accuracy": 0.15789473684210525,
+          "within_1": 0.2631578947368421,
+          "within_10": 0.7368421052631579,
+          "mean_true_count": 60.0,
+          "mean_detected_count": 54.31578947368421
+        }
+      },
+      "search_phases": [
+        {
+          "candidate_configurations": 15,
+          "training_sample_images": 3,
+          "note": "Initial radius/peak-ratio sweep."
+        },
+        {
+          "candidate_configurations": 64,
+          "training_sample_images": 6,
+          "note": "Refined radius, peak-ratio, and minimum-distance sweep."
+        }
+      ]
+    },
+    {
+      "method": "hysteresis",
+      "parameters": {
+        "low": 0.05,
+        "high": 0.1,
+        "min_size": 10,
+        "closing_disk": 0
+      },
+      "training_search_sample_images": 6,
+      "candidate_configurations": 60,
+      "metrics": {
+        "train": {
+          "images": 54,
+          "mae": 14.851851851851851,
+          "bias": -9.0,
+          "exact_accuracy": 0.0,
+          "within_1": 0.018518518518518517,
+          "within_10": 0.7222222222222222,
+          "mean_true_count": 66.42592592592592,
+          "mean_detected_count": 57.425925925925924
+        },
+        "val": {
+          "images": 19,
+          "mae": 22.526315789473685,
+          "bias": -15.368421052631579,
+          "exact_accuracy": 0.0,
+          "within_1": 0.05263157894736842,
+          "within_10": 0.7368421052631579,
+          "mean_true_count": 60.0,
+          "mean_detected_count": 44.63157894736842
+        }
+      }
+    },
+    {
+      "method": "regions",
+      "parameters": {
+        "threshold": 70,
+        "dilation_disk": 2,
+        "erosion_disk": 0,
+        "min_area": 5
+      },
+      "training_search_sample_images": 12,
+      "candidate_configurations": 1755,
+      "metrics": {
+        "train": {
+          "images": 54,
+          "mae": 19.685185185185187,
+          "bias": -13.24074074074074,
+          "exact_accuracy": 0.05555555555555555,
+          "within_1": 0.18518518518518517,
+          "within_10": 0.6851851851851852,
+          "mean_true_count": 66.42592592592592,
+          "mean_detected_count": 53.18518518518518
+        },
+        "val": {
+          "images": 19,
+          "mae": 16.68421052631579,
+          "bias": -8.578947368421053,
+          "exact_accuracy": 0.0,
+          "within_1": 0.05263157894736842,
+          "within_10": 0.631578947368421,
+          "mean_true_count": 60.0,
+          "mean_detected_count": 51.421052631578945
+        }
+      }
+    },
+    {
+      "method": "threshold",
+      "parameters": {
+        "window_size": 41,
+        "k": 0.4,
+        "dilation_disk": 0,
+        "erosion_disk": 2,
+        "min_area": 5
+      },
+      "training_search_sample_images": 6,
+      "candidate_configurations": 672,
+      "metrics": {
+        "train": {
+          "images": 54,
+          "mae": 15.203703703703704,
+          "bias": -13.055555555555555,
+          "exact_accuracy": 0.037037037037037035,
+          "within_1": 0.18518518518518517,
+          "within_10": 0.6296296296296297,
+          "mean_true_count": 66.42592592592592,
+          "mean_detected_count": 53.370370370370374
+        },
+        "val": {
+          "images": 19,
+          "mae": 21.31578947368421,
+          "bias": -20.473684210526315,
+          "exact_accuracy": 0.05263157894736842,
+          "within_1": 0.15789473684210525,
+          "within_10": 0.631578947368421,
+          "mean_true_count": 60.0,
+          "mean_detected_count": 39.526315789473685
+        }
+      }
+    }
+  ],
+  "test_images_loaded": false,
+  "test_labels_used": false,
+  "test_metrics_computed": false,
+  "selection_note": "Coarse search used only stratified training samples; finalists were checked on the full training split and selected/refined using validation. No test split was evaluated."
+}
