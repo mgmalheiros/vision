@@ -54,6 +54,9 @@ def load_prepared_images(zip_path, names=None):
             name = entry.rsplit('/', 1)[-1].rsplit('.', 1)[0]
             if wanted is not None and name not in wanted:
                 continue
+            if name in images:
+                raise ValueError(f'{zip_path}: two images are called {name!r}; '
+                                 'names must be unique (check the ZIP for duplicated entries)')
             data = io.BytesIO(archive.read(entry))
             images[name] = skutil.img_as_ubyte(skio.imread(data))
     return images
@@ -185,6 +188,23 @@ def make_group_splits(groups, fractions=(0.70, 0.15, 0.15), seed=0,
     out = pd.DataFrame({'name': groups.index.astype(str), 'group': groups.values})
     out['split'] = out['group'].map(split_of)
     return out.sort_values('name').reset_index(drop=True)
+
+
+def inherit_splits(names, csv_path, exact=False):
+    """Splits of `names` read from an existing splits.csv, or None if it cannot be used.
+
+    Splits are frozen artifacts: once an image has been assigned to train/val/test it must
+    stay there, otherwise an image used for tuning in one run could be a test image in the next.
+    The file is only used if it covers every name (and, with `exact=True`, nothing else).
+    """
+    path = pathlib.Path(csv_path)
+    if not path.exists():
+        return None
+    reference = load_splits(path).set_index('name')
+    names = [str(n) for n in names]
+    if not set(names) <= set(reference.index) or (exact and set(reference.index) != set(names)):
+        return None
+    return reference.loc[names, ['group', 'split']].reset_index().sort_values('name').reset_index(drop=True)
 
 
 def write_yolo_dataset(images_zip, boxes, splits, out_dir, class_name='object'):

@@ -18,9 +18,9 @@ a _annotations.coco.json) or with a ZIP of images plus a separate ZIP of annotat
 import pathlib
 import zipfile
 
-SOURCE_ZIPS = [pathlib.Path('~/Downloads/dataset.zip').expanduser()]
-DATASET_ID = '2-seeds-full'      # '<number>-<name>-<size>'
-STRIP_TOP_FOLDER = True          # drop a single wrapping folder, if the download has one
+SOURCE_ZIPS = [pathlib.Path(r'C:\codigos\vision\Pool Balls Detection.v13-v13.coco.zip')]
+DATASET_ID = '4-pool-balls-full'
+STRIP_TOP_FOLDER = True
 
 date_time = (1980, 1, 1, 0, 0, 0)  # ensure all zip entries have the same time
 IMAGE_EXTENSIONS = ('.jpg', '.jpeg', '.png')

@@ -1,0 +1,123 @@
+{
+  "dataset_id": "4-pool-balls-full",
+  "evaluation_split": "val",
+  "validation_images": 43,
+  "validation_count_distribution": {
+    "0": 2,
+    "16": 41
+  },
+  "training_search_sample_images": 10,
+  "methods": [
+    {
+      "method": "edges",
+      "parameters": {
+        "sigma": 2.5,
+        "dilation_disk": 1,
+        "erosion_disk": 2,
+        "min_area": 150
+      },
+      "validation": {
+        "mae": 3.488372093023256,
+        "exact_accuracy": 0.11627906976744186,
+        "within_1": 0.27906976744186046,
+        "balanced_mae": 4.682926829268292,
+        "mae_by_true_count": {
+          "0": 6.0,
+          "16": 3.3658536585365852
+        },
+        "seconds": 4.57
+      }
+    },
+    {
+      "method": "hough",
+      "parameters": {
+        "sigma": 1,
+        "low_threshold": 20,
+        "high_threshold": 60,
+        "dilation_disk": 0,
+        "erosion_disk": 0,
+        "radius_range": [
+          17,
+          24
+        ],
+        "distance_ratio": 0.03,
+        "peak_threshold_ratio": 0.4
+      },
+      "validation": {
+        "mae": 2.627906976744186,
+        "exact_accuracy": 0.09302325581395349,
+        "within_1": 0.3488372093023256,
+        "balanced_mae": 3.7560975609756095,
+        "mae_by_true_count": {
+          "0": 5.0,
+          "16": 2.5121951219512195
+        },
+        "seconds": 12.15
+      }
+    },
+    {
+      "method": "hysteresis",
+      "parameters": {
+        "low": 0.06,
+        "high": 0.16,
+        "min_size": 150,
+        "closing_disk": 1
+      },
+      "validation": {
+        "mae": 3.604651162790698,
+        "exact_accuracy": 0.11627906976744186,
+        "within_1": 0.27906976744186046,
+        "balanced_mae": 4.7439024390243905,
+        "mae_by_true_count": {
+          "0": 6.0,
+          "16": 3.4878048780487805
+        },
+        "seconds": 3.34
+      }
+    },
+    {
+      "method": "regions",
+      "parameters": {
+        "threshold": 70,
+        "dilation_disk": 1,
+        "erosion_disk": 2,
+        "min_area": 200
+      },
+      "validation": {
+        "mae": 2.7906976744186047,
+        "exact_accuracy": 0.11627906976744186,
+        "within_1": 0.4418604651162791,
+        "balanced_mae": 7.646341463414634,
+        "mae_by_true_count": {
+          "0": 13.0,
+          "16": 2.292682926829268
+        },
+        "seconds": 11.57
+      }
+    },
+    {
+      "method": "threshold",
+      "parameters": {
+        "window_size": 61,
+        "k": 0.15,
+        "dilation_disk": 2,
+        "erosion_disk": 7,
+        "min_area": 300
+      },
+      "validation": {
+        "mae": 2.441860465116279,
+        "exact_accuracy": 0.16279069767441862,
+        "within_1": 0.4883720930232558,
+        "balanced_mae": 6.512195121951219,
+        "mae_by_true_count": {
+          "0": 11.0,
+          "16": 2.024390243902439
+        },
+        "seconds": 8.26
+      }
+    }
+  ],
+  "test_images_loaded": false,
+  "test_labels_used": false,
+  "test_metrics_computed": false
+}
